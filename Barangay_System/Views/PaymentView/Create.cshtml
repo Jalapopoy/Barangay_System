@@ -1,0 +1,84 @@
+@model Barangay_System.Models.PaymentViewModel
+
+@{
+    ViewBag.Title = "Create Payment";
+}
+<br />
+<h2 class="record-title">Create Payment</h2>
+<br />
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true)
+
+    <table class="table">
+        <tr>
+            <td>@Html.LabelFor(model => model.RequestID)</td>
+            <td>
+                @Html.DropDownListFor(model => model.RequestID,
+                (IEnumerable<SelectListItem>)ViewBag.Requests,
+                "-- Select Approved Request --",
+                new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.RequestID)
+            </td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.Amount)</td>
+            <td>
+                @Html.TextBoxFor(model => model.Amount, null, new
+                    {
+                        type = "number",
+                        step = "0.01",
+                        min = "0",
+                        @class = "form-control",
+                        @readonly = "readonly",
+                        id = "Amount"
+                    })
+                @Html.ValidationMessageFor(model => model.Amount)
+            </td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.PaymentMethod)</td>
+            <td>
+                @Html.DropDownListFor(model => model.PaymentMethod,
+                    new SelectList(new[] { "Cash", "GCash", "Bank Transfer" }),
+                    "-- Select Payment Method --", new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.PaymentMethod)
+            </td>
+        </tr>
+        <tr>
+            <td>@Html.LabelFor(model => model.ORNumber)</td>
+            <td>
+                @Html.TextBoxFor(model => model.ORNumber, null, new { @class = "form-control", @readonly = "readonly" })
+                @Html.ValidationMessageFor(model => model.ORNumber)
+            </td>
+        </tr>
+        <tr>
+            <td></td>
+            <td>
+                <button type="submit" class="btn btn-primary">Save Payment</button>
+                @Html.ActionLink("Back to Payment List", "Index", null, new { @class = "btn btn-secondary" })
+            </td>
+        </tr>
+    </table>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <script>
+        var requestFees = @Html.Raw(Json.Encode(ViewBag.RequestFees));
+
+        document.getElementById("RequestID").addEventListener("change", function () {
+            var selectedRequest = this.value;
+
+            var selected = requestFees.find(function (item) {
+                return item.RequestID === selectedRequest;
+            });
+
+            document.getElementById("Amount").value =
+                selected ? selected.Fee : "";
+        });
+    </script>
+}

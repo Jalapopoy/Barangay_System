@@ -1,0 +1,19 @@
+/* Minimal CSS for the WebApiJEM-style Barangay System. Bootstrap handles the layout. */
+body { background-color: #fff; }
+.page-container { padding: 24px 20px 48px; }
+.record-title { font-size: 1.65rem; font-weight: 500; margin-bottom: 18px; }
+.record-actions { margin-bottom: 15px; }
+.table td, .table th { vertical-align: middle; }
+.data-table th, .data-table td { white-space: nowrap; }
+.data-table td:last-child { white-space: normal; min-width: 140px; }
+.data-table .btn { margin: 2px; }
+form > .table { max-width: 920px; }
+form > .table td:first-child { width: 30%; }
+form > .table td:nth-child(2) { width: 70%; }
+form > .table .form-control { max-width: 520px; }
+.field-validation-error, .validation-summary-errors { color: #dc3545; }
+@media (max-width: 767px) {
+    .page-container { padding: 16px 12px 30px; }
+    .record-title { font-size: 1.4rem; }
+    form > .table td:first-child { width: 38%; }
+}

@@ -1,0 +1,50 @@
+﻿@model IEnumerable<Barangay_System.Models.UserViewModel>
+
+@{
+    ViewBag.Title = "User List";
+}
+<br />
+<h2 class="record-title">User List</h2>
+
+<p class="record-actions">
+    @Html.ActionLink("+ Add New User", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<div class="table-responsive">
+<table class="table table-striped table-hover data-table">
+    <thead class="thead-dark">
+        <tr>
+            <th>User ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Resident ID</th>
+            <th>Status</th>
+            <th>Created At</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.UserID)</td>
+                <td>@Html.DisplayFor(modelItem => item.Username)</td>
+                <td>@Html.DisplayFor(modelItem => item.Role)</td>
+                <td>@Html.DisplayFor(modelItem => item.ResidentID)</td>
+                <td>@Html.DisplayFor(modelItem => item.Status)</td>
+                <td>@Html.DisplayFor(modelItem => item.created_at)</td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = item.UserID }, new { @class = "btn btn-sm btn-info" })
+                    @Html.ActionLink("Edit", "Edit", new { id = item.UserID }, new { @class = "btn btn-sm btn-primary" })
+                    @Html.ActionLink("Delete", "Delete", new { id = item.UserID }, new { @class = "btn btn-sm btn-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+</div>
+
+@if (!Model.Any())
+{
+    <p style="margin-left:10px" class="text-muted">No users found.</p>
+}
